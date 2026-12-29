@@ -1,14 +1,15 @@
 import * as React from "react";
 import { useState } from "react";
-import { tipAt } from "../tips";
+import { tips, tipAt } from "../tips";
 
 export default function IndexPage() {
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(tipAt(0));
 
   function next() {
-    setIndex(index + 1);
-    setShown(tipAt(index + 1));
+    const nextIndex = (index + 1) % tips.length;
+    setIndex(nextIndex);
+    setShown(tipAt(nextIndex));
   }
 
   return (
